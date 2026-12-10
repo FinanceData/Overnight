@@ -1,0 +1,43 @@
+[project]
+name = "fridaybet"
+version = "0.1.0"
+description = "금요일 종가 베팅 전략 백테스트·분석·파라미터 스윕·검증 도구 (marcap + Streamlit)"
+readme = "README.md"
+authors = [
+    { name = "Claude", email = "noreply@anthropic.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "finance-datareader>=0.9.208",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "pyarrow>=26.0.1",
+    "scipy>=1.18.1",
+    "streamlit>=1.68.0",
+]
+
+[project.scripts]
+fridaybet = "fridaybet:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: 실데이터(marcap) 필요"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
